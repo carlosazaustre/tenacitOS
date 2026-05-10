@@ -1,14 +1,20 @@
 /**
  * Sessions API
- * GET /api/sessions          → list all sessions (from openclaw sessions list --json)
+ * GET /api/sessions          → list all sessions (from openclaw sessions --json)
  * GET /api/sessions?id=xxx   → get messages from a specific session (reads JSONL)
  */
+import { execFile } from "child_process";
+import { promisify } from "util";
+
 import { NextRequest, NextResponse } from 'next/server';
-import { execSync } from 'child_process';
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
 
-const OPENCLAW_DIR = process.env.OPENCLAW_DIR || '/root/.openclaw';
+const execFileAsync = promisify(execFile);
+
+export const dynamic = "force-dynamic";
+
+const OPENCLAW_DIR = process.env.OPENCLAW_DIR || '/home/daniel/.openclaw';
 
 interface RawSession {
   key: string;
@@ -71,7 +77,7 @@ function parseSessionKey(key: string): {
   }
 
   if (parts[2] === 'main') {
-    return { type: 'main', typeLabel: 'Main Session', typeEmoji: '🦞', isRunEntry: false };
+    return { type: 'main', typeLabel: 'Main Session', typeEmoji: '🫙', isRunEntry: false };
   }
 
   if (parts[2] === 'cron') {
@@ -118,12 +124,13 @@ export async function GET(request: NextRequest) {
 
 async function listSessions(): Promise<NextResponse> {
   try {
-    const output = execSync('openclaw sessions list --json 2>/dev/null', {
+    const { stdout } = await execFileAsync("openclaw", ["sessions", "--json"], {
       timeout: 10000,
-      encoding: 'utf-8',
+      encoding: "utf-8",
+      killSignal: "SIGKILL",
     });
 
-    const data = JSON.parse(output);
+    const data = JSON.parse(stdout);
     const rawSessions: RawSession[] = data.sessions || [];
 
     const sessions: ParsedSession[] = rawSessions

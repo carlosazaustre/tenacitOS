@@ -6,8 +6,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
 
-const OPENCLAW_DIR = process.env.OPENCLAW_DIR || '/root/.openclaw';
+const OPENCLAW_DIR = process.env.OPENCLAW_DIR || '/home/daniel/.openclaw';
 const WORKSPACE = path.join(OPENCLAW_DIR, 'workspace');
+
+export const dynamic = "force-dynamic";
 
 interface SearchResult {
   file: string;

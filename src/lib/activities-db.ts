@@ -25,9 +25,10 @@ export type ActivityType =
   | 'web_search'
   | 'message_sent'
   | 'tool_call'
-  | 'agent_action';
+  | 'agent_action'
+  | 'approval';
 
-export type ActivityStatus = 'success' | 'error' | 'pending' | 'running';
+export type ActivityStatus = 'success' | 'error' | 'pending' | 'running' | 'approved' | 'rejected';
 
 export interface Activity {
   id: string;
@@ -138,9 +139,12 @@ export function logActivity(
     opts?.metadata ? JSON.stringify(opts.metadata) : null,
   );
 
-  // Prune activities older than 30 days
-  const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-  db.prepare('DELETE FROM activities WHERE timestamp < ?').run(cutoff);
+  // Probabilistic pruning: ~1% of inserts trigger cleanup of activities older than 30 days.
+  // This avoids running a DELETE on every single insert while still keeping the table bounded.
+  if (Math.random() < 0.01) {
+    const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    db.prepare("DELETE FROM activities WHERE timestamp < ?").run(cutoff);
+  }
 
   return { id, timestamp, type, description, status, duration_ms: opts?.duration_ms ?? null, tokens_used: opts?.tokens_used ?? null, agent: opts?.agent ?? null, metadata: opts?.metadata ?? null };
 }
@@ -155,6 +159,31 @@ export function updateActivity(
     UPDATE activities SET status = ?, duration_ms = COALESCE(?, duration_ms), tokens_used = COALESCE(?, tokens_used)
     WHERE id = ?
   `).run(status, opts?.duration_ms ?? null, opts?.tokens_used ?? null, id);
+}
+
+export function getActivityById(id: string): Activity | null {
+  const db = getDb();
+  const row = db.prepare('SELECT * FROM activities WHERE id = ?').get(id) as Record<string, unknown> | undefined;
+  return row ? parseRow(row) : null;
+}
+
+export function updateActivityStatus(
+  id: string,
+  status: string,
+  metadata?: Record<string, unknown>
+): void {
+  const db = getDb();
+  if (metadata) {
+    db.prepare(`
+      UPDATE activities SET status = ?, metadata = ?
+      WHERE id = ?
+    `).run(status, JSON.stringify(metadata), id);
+  } else {
+    db.prepare(`
+      UPDATE activities SET status = ?
+      WHERE id = ?
+    `).run(status, id);
+  }
 }
 
 export interface GetActivitiesOptions {
@@ -249,12 +278,28 @@ export function getActivities(opts: GetActivitiesOptions = {}): ActivitiesResult
   };
 }
 
-export function getActivityStats(): {
+export interface HeatmapDay {
+  day: string;
+  count: number;
+}
+
+export interface TrendDay {
+  day: string;
+  count: number;
+  success: number;
+  errors: number;
+}
+
+export interface ActivityStats {
   total: number;
   today: number;
   byType: Record<string, number>;
   byStatus: Record<string, number>;
-} {
+  heatmap: HeatmapDay[];
+  trend: TrendDay[];
+}
+
+export function getActivityStats(): ActivityStats {
   const db = getDb();
   const todayStart = new Date();
   todayStart.setHours(0, 0, 0, 0);
@@ -270,5 +315,38 @@ export function getActivityStats(): {
   const byStatus: Record<string, number> = {};
   for (const r of statusRows) byStatus[r.status] = r.n;
 
-  return { total, today, byType, byStatus };
+  // Heatmap: last 365 days
+  const yearAgo = new Date();
+  yearAgo.setDate(yearAgo.getDate() - 365);
+  const heatmapRows = db.prepare(`
+    SELECT date(timestamp) as day, COUNT(*) as count
+    FROM activities
+    WHERE timestamp >= ?
+    GROUP BY day
+    ORDER BY day
+  `).all(yearAgo.toISOString()) as Array<{ day: string; count: number }>;
+  const heatmap: HeatmapDay[] = heatmapRows.map((r) => ({ day: r.day, count: r.count }));
+
+  // Trend: last 30 days with success/error breakdown
+  const monthAgo = new Date();
+  monthAgo.setDate(monthAgo.getDate() - 30);
+  const trendRows = db.prepare(`
+    SELECT
+      date(timestamp) as day,
+      COUNT(*) as count,
+      SUM(CASE WHEN status = 'success' OR status = 'approved' THEN 1 ELSE 0 END) as success,
+      SUM(CASE WHEN status = 'error' OR status = 'rejected' THEN 1 ELSE 0 END) as errors
+    FROM activities
+    WHERE timestamp >= ?
+    GROUP BY day
+    ORDER BY day DESC
+  `).all(monthAgo.toISOString()) as Array<{ day: string; count: number; success: number; errors: number }>;
+  const trend: TrendDay[] = trendRows.map((r) => ({
+    day: r.day,
+    count: r.count,
+    success: r.success,
+    errors: r.errors,
+  }));
+
+  return { total, today, byType, byStatus, heatmap, trend };
 }

@@ -4,8 +4,65 @@
 /* ============================================
    TenacitOS Design System
    Based on tenacios-design.json (Pencil)
-   Updated: 2026-02-17
+   Updated: 2026-02-28 - Semantic Color System
    ============================================ */
+
+/* ============================================
+   Tailwind v4 Theme Configuration
+   Semantic Color Tokens
+   ============================================ */
+@theme {
+  /* Semantic Colors - Success (Green) */
+  --color-success: #32D74B;
+  --color-success-soft: rgba(50, 215, 75, 0.125);
+  --color-success-muted: rgba(50, 215, 75, 0.1);
+  --color-success-bg: rgba(50, 215, 75, 0.1);
+  
+  /* Semantic Colors - Warning (Yellow/Amber) */
+  --color-warning: #FFD60A;
+  --color-warning-soft: rgba(255, 214, 10, 0.125);
+  --color-warning-muted: rgba(255, 214, 10, 0.1);
+  --color-warning-bg: rgba(255, 214, 10, 0.1);
+  
+  /* Semantic Colors - Error (Red) */
+  --color-error: #FF453A;
+  --color-error-soft: rgba(255, 69, 58, 0.125);
+  --color-error-muted: rgba(255, 69, 58, 0.1);
+  --color-error-bg: rgba(255, 69, 58, 0.1);
+  
+  /* Semantic Colors - Info (Blue) */
+  --color-info: #0A84FF;
+  --color-info-soft: rgba(10, 132, 255, 0.125);
+  --color-info-muted: rgba(10, 132, 255, 0.1);
+  --color-info-bg: rgba(10, 132, 255, 0.1);
+  
+  /* Semantic Colors - Neutral (Grays) */
+  --color-neutral-50: #FAFAFA;
+  --color-neutral-100: #F4F4F5;
+  --color-neutral-200: #E4E4E7;
+  --color-neutral-300: #D4D4D8;
+  --color-neutral-400: #A1A1AA;
+  --color-neutral-500: #71717A;
+  --color-neutral-600: #52525B;
+  --color-neutral-700: #3F3F46;
+  --color-neutral-800: #27272A;
+  --color-neutral-900: #18181B;
+  --color-neutral-950: #0C0C0F;
+  
+  /* Surface Colors */
+  --color-surface: #1A1A1A;
+  --color-surface-elevated: #242424;
+  --color-surface-hover: #2E2E2E;
+  
+  /* Border Colors */
+  --color-border: #2A2A2A;
+  --color-border-strong: #3A3A3A;
+  
+  /* Accent Colors */
+  --color-accent: #FF3B30;
+  --color-accent-soft: rgba(255, 59, 48, 0.125);
+  --color-accent-hover: #FF524A;
+}
 
 :root {
   /* Core Colors */
@@ -67,10 +124,10 @@
   --type-build: #FF9F0A;
   --type-build-bg: rgba(255, 159, 10, 0.125);
   
-  /* Typography - uses Next.js font variables */
-  --font-heading: var(--font-sora), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), monospace;
+  /* Typography - uses Next.js font variables with Fira Sans fallback */
+  --font-heading: var(--font-sora), 'Fira Sans', system-ui, sans-serif;
+  --font-body: var(--font-inter), 'Fira Sans', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'Fira Code', monospace;
   
   /* Spacing */
   --radius-sm: 4px;
@@ -140,6 +197,87 @@ code, pre, .font-mono {
   transition-property: background-color, border-color, color, fill, stroke, opacity;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
+}
+
+/* Reduced motion support - respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus states - consistent across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Remove default focus outline for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Ensure cursor pointer on clickable elements */
+button,
+[role="button"],
+a,
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+[tabindex]:not([tabindex="-1"]) {
+  cursor: pointer;
+}
+
+/* Ensure minimum touch target size (44x44px) */
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Reduced motion support - respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus states - consistent across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Remove default focus outline for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* Card styles */
@@ -452,4 +590,33 @@ code, pre, .font-mono {
 .unsaved-indicator .text {
   font-size: 12px;
   color: var(--warning);
+}
+
+/* Toast animations */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
 }

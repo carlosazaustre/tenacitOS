@@ -6,6 +6,8 @@ import { NextResponse } from 'next/server';
 import { exec } from 'child_process';
 import { promisify } from 'util';
 
+export const dynamic = "force-dynamic";
+
 const execAsync = promisify(exec);
 
 interface ServiceCheck {
@@ -30,13 +32,17 @@ async function checkUrl(url: string, timeoutMs = 5000): Promise<{ status: 'up' |
   }
 }
 
-async function checkSystemdService(name: string): Promise<ServiceCheck> {
+async function checkProcessByPort(port: number, name: string): Promise<ServiceCheck> {
   try {
-    const { stdout } = await execAsync(`systemctl is-active ${name} 2>/dev/null`);
-    const active = stdout.trim() === 'active';
-    return { name, status: active ? 'up' : 'down', details: stdout.trim() };
+    const { stdout } = await execAsync(`ss -tlnp 2>/dev/null | grep :${port} || echo ""`);
+    const running = stdout.trim().length > 0;
+    return { 
+      name, 
+      status: running ? 'up' : 'down', 
+      details: running ? `listening on port ${port}` : `port ${port} not in use` 
+    };
   } catch {
-    return { name, status: 'down', details: 'service not found' };
+    return { name, status: 'down', details: 'check failed' };
   }
 }
 
@@ -56,13 +62,13 @@ async function checkPm2Service(name: string): Promise<ServiceCheck> {
 export async function GET() {
   const checks: ServiceCheck[] = [];
 
-  // Internal services
+  // Internal services - check by port/process since systemd services may have wrong paths
   const [missionControl, gateway] = await Promise.all([
-    checkSystemdService('mission-control'),
-    checkSystemdService('openclaw-gateway'),
+    checkProcessByPort(3000, 'superbotijo'),
+    checkProcessByPort(18789, 'openclaw-gateway'),
   ]);
-  checks.push({ ...missionControl, name: 'Mission Control' });
-  checks.push({ ...gateway, name: 'OpenClaw Gateway' });
+  checks.push(missionControl);
+  checks.push(gateway);
 
   // PM2 services
   const pm2Services = ['classvault', 'content-vault', 'brain'];
@@ -71,15 +77,15 @@ export async function GET() {
 
   // External URLs
   const urlChecks = await Promise.all([
-    checkUrl('https://tenacitas.cazaustre.dev'),
+    checkUrl('https://superbotijo.cazaustre.dev'),
     checkUrl('https://api.anthropic.com', 3000),
   ]);
 
   checks.push({
-    name: 'tenacitas.cazaustre.dev',
+    name: 'superbotijo.cazaustre.dev',
     status: urlChecks[0].status,
     latency: urlChecks[0].latency,
-    url: 'https://tenacitas.cazaustre.dev',
+    url: 'https://superbotijo.cazaustre.dev',
   });
 
   checks.push({

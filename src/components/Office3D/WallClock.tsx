@@ -1,9 +1,10 @@
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
+import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Cylinder, Box, Text } from '@react-three/drei';
 import type { Group } from 'three';
+import { MATERIALS } from './materials';
 
 interface WallClockProps {
   position: [number, number, number];
@@ -14,19 +15,18 @@ export default function WallClock({ position, rotation = [0, 0, 0] }: WallClockP
   const hourHandRef = useRef<Group>(null);
   const minuteHandRef = useRef<Group>(null);
   const secondHandRef = useRef<Group>(null);
-  const [time, setTime] = useState(new Date());
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTime(new Date());
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
+  const lastSecondRef = useRef(-1);
 
   useFrame(() => {
-    const hours = time.getHours() % 12;
-    const minutes = time.getMinutes();
-    const seconds = time.getSeconds();
+    const now = new Date();
+    const seconds = now.getSeconds();
+    if (seconds === lastSecondRef.current) {
+      return;
+    }
+    lastSecondRef.current = seconds;
+
+    const hours = now.getHours() % 12;
+    const minutes = now.getMinutes();
 
     if (hourHandRef.current) {
       hourHandRef.current.rotation.z = -((hours + minutes / 60) * (Math.PI / 6));
@@ -47,7 +47,7 @@ export default function WallClock({ position, rotation = [0, 0, 0] }: WallClockP
         rotation={[Math.PI / 2, 0, 0]}
         castShadow
       >
-        <meshStandardMaterial color="#f5f5f5" />
+        <primitive object={MATERIALS.clock.face} attach="material" />
       </Cylinder>
 
       {/* Clock rim */}
@@ -56,7 +56,7 @@ export default function WallClock({ position, rotation = [0, 0, 0] }: WallClockP
         rotation={[Math.PI / 2, 0, 0]}
         position={[0, 0, -0.005]}
       >
-        <meshStandardMaterial color="#1f2937" metalness={0.6} roughness={0.3} />
+        <primitive object={MATERIALS.clock.rim} attach="material" />
       </Cylinder>
 
       {/* Center dot */}
@@ -65,22 +65,28 @@ export default function WallClock({ position, rotation = [0, 0, 0] }: WallClockP
         rotation={[Math.PI / 2, 0, 0]}
         position={[0, 0, 0.04]}
       >
-        <meshStandardMaterial color="#1f2937" />
+        <primitive object={MATERIALS.clock.center} attach="material" />
       </Cylinder>
 
-      {/* Hour markers (12, 3, 6, 9) */}
-      {[0, 3, 6, 9].map((hour) => {
-        const angle = (hour * Math.PI) / 6;
+      {/* ISSUE #68: Hour markers (12 markers) */}
+      {Array.from({ length: 12 }).map((_, i) => {
+        const angle = (i * Math.PI) / 6;
         const x = Math.sin(angle) * 0.24;
         const y = Math.cos(angle) * 0.24;
+        const isMainHour = i % 3 === 0; // 12, 3, 6, 9 son más grandes
+        
         return (
           <Box
-            key={hour}
-            args={[0.04, 0.04, 0.02]}
+            key={i}
+            args={[
+              isMainHour ? 0.04 : 0.02,
+              isMainHour ? 0.04 : 0.025,
+              0.02
+            ]}
             position={[x, y, 0.035]}
             castShadow
           >
-            <meshStandardMaterial color="#1f2937" />
+            <primitive object={MATERIALS.clock.marker} attach="material" />
           </Box>
         );
       })}
@@ -88,25 +94,25 @@ export default function WallClock({ position, rotation = [0, 0, 0] }: WallClockP
       {/* Hour hand */}
       <group ref={hourHandRef}>
         <Box args={[0.03, 0.15, 0.02]} position={[0, 0.075, 0.04]} castShadow>
-          <meshStandardMaterial color="#1f2937" />
+          <primitive object={MATERIALS.clock.hourHand} attach="material" />
         </Box>
       </group>
 
       {/* Minute hand */}
       <group ref={minuteHandRef}>
         <Box args={[0.02, 0.22, 0.02]} position={[0, 0.11, 0.045]} castShadow>
-          <meshStandardMaterial color="#374151" />
+          <primitive object={MATERIALS.clock.minuteHand} attach="material" />
         </Box>
       </group>
 
       {/* Second hand */}
       <group ref={secondHandRef}>
         <Box args={[0.01, 0.25, 0.01]} position={[0, 0.125, 0.05]} castShadow>
-          <meshStandardMaterial color="#ef4444" />
+          <primitive object={MATERIALS.clock.secondHand} attach="material" />
         </Box>
       </group>
 
-      {/* Digital time display at bottom (small text) */}
+      {/* Digital time display at bottom (static, updates on minute change) */}
       <Text
         position={[0, -0.18, 0.055]}
         fontSize={0.06}
@@ -114,7 +120,7 @@ export default function WallClock({ position, rotation = [0, 0, 0] }: WallClockP
         anchorX="center"
         anchorY="middle"
       >
-        {time.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
+        {new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
       </Text>
     </group>
   );

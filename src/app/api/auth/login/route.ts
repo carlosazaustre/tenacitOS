@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { sessionStore } from "@/lib/session-store";
+import { validateBody, LoginSchema } from "@/lib/api-validation";
+
+export const dynamic = "force-dynamic";
 
 // Simple in-memory rate limiter (per-IP, resets on server restart)
 // Sufficient for a personal dashboard — no external dependency needed
@@ -72,7 +76,6 @@ function clearAttempts(ip: string): void {
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request);
 
-  // Rate limit check
   const { allowed, retryAfterMs } = checkRateLimit(ip);
   if (!allowed) {
     const retryAfterSec = Math.ceil((retryAfterMs ?? LOCKOUT_MS) / 1000);
@@ -85,27 +88,34 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { password } = await request.json();
+  const rawBody = await request.json();
+  const validation = validateBody(LoginSchema, rawBody);
+  if (!validation.success) return validation.error;
+  const { password } = validation.data;
 
   if (password === process.env.ADMIN_PASSWORD) {
-    clearAttempts(ip); // Reset on success
+    clearAttempts(ip);
 
-    const response = NextResponse.json({ success: true });
+    const ttlMs = 24 * 60 * 60 * 1000;
+    const token = await sessionStore.generateToken(ttlMs);
 
-    // Set auth cookie (7 days expiry)
-    // secure=true in production (HTTPS), false in dev (HTTP localhost)
-    response.cookies.set("mc_auth", process.env.AUTH_SECRET!, {
+    const response = NextResponse.json({
+      success: true,
+      expiresIn: Math.floor(ttlMs / 1000),
+    });
+
+    const isHttps = request.headers.get("x-forwarded-proto") === "https";
+    response.cookies.set("auth_token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+      maxAge: ttlMs / 1000,
       path: "/",
     });
 
     return response;
   }
 
-  // Record failed attempt
   recordFailure(ip);
 
   return NextResponse.json(

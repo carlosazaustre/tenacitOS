@@ -60,7 +60,18 @@ export function cronToHuman(expr: string): string {
     return 'Every minute';
   }
 
-  // Every hour at specific minute
+  // Handle interval patterns (*/n) - MUST be before "every hour at minute" check
+  if (minute.startsWith('*/') && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
+    const interval = minute.slice(2);
+    return `Every ${interval} minutes`;
+  }
+
+  if (hour.startsWith('*/') && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
+    const interval = hour.slice(2);
+    return `Every ${interval} hours`;
+  }
+
+  // Every hour at specific minute (e.g., "30 * * * *" = every hour at minute 30)
   if (minute !== '*' && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
     const minNum = parseInt(minute);
     if (minNum === 0) return 'Every hour on the hour';
@@ -97,17 +108,6 @@ export function cronToHuman(expr: string): string {
     const monthNum = parseInt(month) - 1;
     const suffix = getDaySuffix(dayNum);
     return `On ${MONTHS[monthNum]} ${dayNum}${suffix} at ${time}`;
-  }
-
-  // Handle interval patterns (*/n)
-  if (minute.startsWith('*/')) {
-    const interval = minute.slice(2);
-    return `Every ${interval} minutes`;
-  }
-
-  if (hour.startsWith('*/')) {
-    const interval = hour.slice(2);
-    return `Every ${interval} hours`;
   }
 
   // Default fallback
@@ -191,21 +191,22 @@ function matchesCron(date: Date, parts: CronParts): boolean {
  * @param expr - Cron expression (5 parts)
  * @param count - Number of next runs to calculate
  * @param fromDate - Starting date (defaults to now)
- * @param timezone - Timezone (defaults to UTC)
+ * @param timezone - Timezone (defaults to UTC) - NOTE: currently uses system timezone for evaluation
  * @returns Array of Date objects representing next run times
  */
 export function getNextRuns(
   expr: string,
   count: number = 3,
   fromDate: Date = new Date(),
-  timezone: string = 'UTC'
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _timezone: string = "UTC"
 ): Date[] {
   const parts = parseCron(expr);
   if (!parts) return [];
 
   const runs: Date[] = [];
   const maxIterations = 525600; // Max 1 year of minutes
-  
+
   // Start from the next minute
   const current = new Date(fromDate);
   current.setSeconds(0);

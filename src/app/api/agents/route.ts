@@ -1,146 +1,63 @@
-import { NextResponse } from "next/server";
-import { readFileSync } from "fs";
-import { join } from "path";
+import { NextRequest, NextResponse } from 'next/server';
+import { registerAgent, getAgents } from '@/operations/agent-ops';
+import { validateBody, CreateAgentSchema } from '@/lib/api-validation';
 
 export const dynamic = "force-dynamic";
 
-interface Agent {
-  id: string;
-  name?: string;
-  emoji: string;
-  color: string;
-  model: string;
-  workspace: string;
-  dmPolicy?: string;
-  allowAgents?: string[];
-  allowAgentsDetails?: Array<{
-    id: string;
-    name: string;
-    emoji: string;
-    color: string;
-  }>;
-  botToken?: string;
-  status: "online" | "offline";
-  lastActivity?: string;
-  activeSessions: number;
-}
-
-// Fallback config used when an agent doesn't define its own ui config in openclaw.json.
-// The main agent reads name/emoji from env vars; all others fall back to generic defaults.
-// Override via each agent's openclaw.json → ui.emoji / ui.color / name fields.
-const DEFAULT_AGENT_CONFIG: Record<string, { emoji: string; color: string; name?: string }> = {
-  main: {
-    emoji: process.env.NEXT_PUBLIC_AGENT_EMOJI || "🤖",
-    color: "#ff6b35",
-    name: process.env.NEXT_PUBLIC_AGENT_NAME || "Mission Control",
-  },
-};
-
-/**
- * Get agent display info (emoji, color, name) from openclaw.json or defaults
- */
-function getAgentDisplayInfo(agentId: string, agentConfig: any): { emoji: string; color: string; name: string } {
-  // First try to get from agent's own config in openclaw.json
-  const configEmoji = agentConfig?.ui?.emoji;
-  const configColor = agentConfig?.ui?.color;
-  const configName = agentConfig?.name;
-
-  // Then try defaults
-  const defaults = DEFAULT_AGENT_CONFIG[agentId];
-
-  return {
-    emoji: configEmoji || defaults?.emoji || "🤖",
-    color: configColor || defaults?.color || "#666666",
-    name: configName || defaults?.name || agentId,
-  };
-}
-
+// GET /api/agents - List all agents
 export async function GET() {
   try {
-    // Read openclaw config
-    const configPath = (process.env.OPENCLAW_DIR || "/root/.openclaw") + "/openclaw.json";
-    const config = JSON.parse(readFileSync(configPath, "utf-8"));
+    const result = await getAgents();
 
-    // Get agents from config
-    const agents: Agent[] = config.agents.list.map((agent: any) => {
-      const agentInfo = getAgentDisplayInfo(agent.id, agent);
+    if (!result.success) {
+      return NextResponse.json({ error: result.error }, { status: 500 });
+    }
 
-      // Get telegram account info
-      const telegramAccount =
-        config.channels?.telegram?.accounts?.[agent.id];
-      const botToken = telegramAccount?.botToken;
-
-      // Check if agent has recent activity
-      const memoryPath = join(agent.workspace, "memory");
-      let lastActivity = undefined;
-      let status: "online" | "offline" = "offline";
-
-      try {
-        const today = new Date().toISOString().split("T")[0];
-        const memoryFile = join(memoryPath, `${today}.md`);
-        const stat = require("fs").statSync(memoryFile);
-        lastActivity = stat.mtime.toISOString();
-        // Consider online if activity within last 5 minutes
-        status =
-          Date.now() - stat.mtime.getTime() < 5 * 60 * 1000
-            ? "online"
-            : "offline";
-      } catch (e) {
-        // No recent activity
-      }
-
-      // Get details of allowed subagents
-      const allowAgents = agent.subagents?.allowAgents || [];
-      const allowAgentsDetails = allowAgents.map((subagentId: string) => {
-        // Find subagent in config
-        const subagentConfig = config.agents.list.find(
-          (a: any) => a.id === subagentId
-        );
-        if (subagentConfig) {
-          const subagentInfo = getAgentDisplayInfo(subagentId, subagentConfig);
-          return {
-            id: subagentId,
-            name: subagentConfig.name || subagentInfo.name,
-            emoji: subagentInfo.emoji,
-            color: subagentInfo.color,
-          };
-        }
-        // Fallback if subagent not found in config
-        const fallbackInfo = getAgentDisplayInfo(subagentId, null);
-        return {
-          id: subagentId,
-          name: fallbackInfo.name,
-          emoji: fallbackInfo.emoji,
-          color: fallbackInfo.color,
-        };
-      });
-
-      return {
-        id: agent.id,
-        name: agent.name || agentInfo.name,
-        emoji: agentInfo.emoji,
-        color: agentInfo.color,
-        model:
-          agent.model?.primary || config.agents.defaults.model.primary,
-        workspace: agent.workspace,
-        dmPolicy:
-          telegramAccount?.dmPolicy ||
-          config.channels?.telegram?.dmPolicy ||
-          "pairing",
-        allowAgents,
-        allowAgentsDetails,
-        botToken: botToken ? "configured" : undefined,
-        status,
-        lastActivity,
-        activeSessions: 0, // TODO: get from sessions API
-      };
-    });
-
-    return NextResponse.json({ agents });
+    return NextResponse.json({ agents: result.data || [] });
   } catch (error) {
-    console.error("Error reading agents:", error);
+    console.error('[api/agents] GET error:', error);
     return NextResponse.json(
-      { error: "Failed to load agents" },
+      { error: error instanceof Error ? error.message : 'Failed to get agents' },
+      { status: 500 }
+    );
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const rawBody = await request.json();
+    const validation = validateBody(CreateAgentSchema, rawBody);
+    if (!validation.success) return validation.error;
+    const { id, name, model, systemPrompt, skills, temperature, maxTokens, autoStart } = validation.data;
+
+    const agentId = id || `agent-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+
+    const result = await registerAgent(agentId, name, model || 'claude-sonnet-4-20250514');
+
+    if (!result.success) {
+      return NextResponse.json({ error: result.error }, { status: 400 });
+    }
+
+    const agent = result.data!;
+
+    const fullAgent = {
+      ...agent,
+      systemPrompt,
+      skills: skills || [],
+      temperature: temperature || 0.7,
+      maxTokens: maxTokens || 4096,
+      autoStart: autoStart !== false,
+    };
+
+    return NextResponse.json({ 
+      success: true, 
+      agent: fullAgent,
+      message: `Agent "${name}" created successfully`,
+    }, { status: 201 });
+  } catch (error) {
+    console.error('[api/agents] POST error:', error);
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Failed to create agent' },
       { status: 500 }
     );
   }

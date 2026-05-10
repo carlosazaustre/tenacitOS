@@ -1,6 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Sora, JetBrains_Mono } from "next/font/google";
+import { Providers } from "@/components/Providers";
 import "./globals.css";
+
+// Force dynamic rendering for all routes to prevent prerendering issues
+export const dynamic = "force-dynamic";
 
 const inter = Inter({ 
   subsets: ["latin"],
@@ -18,11 +22,14 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-export const metadata: Metadata = {
-  title: "Mission Control - OpenClaw",
-  description: "Your OpenClaw agent dashboard",
-  manifest: "/manifest.json",
+export const viewport: Viewport = {
   themeColor: "#1a1a2e",
+};
+
+export const metadata: Metadata = {
+  title: "SuperBotijo - OpenClaw SuperBotijo",
+  description: "Your OpenClaw agent dashboard powered by SuperBotijo",
+  manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -50,7 +57,7 @@ export default function RootLayout({
           fontFamily: 'var(--font-body)'
         }}
       >
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

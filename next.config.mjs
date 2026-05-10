@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: process.env.ALLOWED_DEV_ORIGINS
-    ? process.env.ALLOWED_DEV_ORIGINS.split(",")
-    : [],
+  // Allow cross-origin requests from local network IPs
+  allowedDevOrigins: [
+    "100.84.105.74",
+    "localhost",
+  ],
 };
 
 export default nextConfig;

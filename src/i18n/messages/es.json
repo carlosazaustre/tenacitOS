@@ -1,0 +1,1191 @@
+{
+  "errors": {
+    "notFound": {
+      "title": "Página no encontrada",
+      "description": "La página que buscas no existe o fue movida.",
+      "goHome": "Ir al inicio",
+      "goBack": "Volver atrás"
+    },
+    "error": {
+      "title": "Algo salió mal",
+      "description": "Ha ocurrido un error inesperado. Por favor, intenta de nuevo.",
+      "errorId": "ID de error: {id}",
+      "retry": "Intentar de nuevo"
+    },
+    "globalError": {
+      "title": "Error crítico",
+      "description": "Algo salió mal en la aplicación. Por favor, recarga la página.",
+      "errorId": "ID de error: {id}",
+      "reload": "Recargar aplicación"
+    }
+  },
+  "reports": {
+    "page": {
+      "title": "Reportes",
+      "subtitle": "Reportes de análisis e insights",
+      "count": "{count} reportes",
+      "period": {
+        "weekly": "Semanal",
+        "monthly": "Mensual"
+      },
+      "actions": {
+        "refresh": "Actualizar reportes",
+        "export": "Exportar",
+        "share": "Compartir"
+      },
+      "empty": {
+        "title": "No se encontraron reportes",
+        "hint": "Hacé clic en \"Semanal\" o \"Mensual\" para generar un reporte"
+      },
+      "preview": {
+        "loading": "Cargando reporte...",
+        "select": "Seleccioná un reporte para previsualizar",
+        "errorTitle": "Error"
+      },
+      "toast": {
+        "generated": "Reporte {type} generado!",
+        "linkCopied": "Enlace copiado al portapapeles!"
+      },
+      "errors": {
+        "loadReports": "Error al cargar reportes",
+        "loadReport": "Error al cargar el reporte",
+        "loadReportContent": "Error al cargar el contenido del reporte.",
+        "generate": "Error al generar el reporte",
+        "share": "Error al compartir el reporte"
+      }
+    },
+    "shared": {
+      "notFound": "Reporte no encontrado o expirado",
+      "loadError": "Error al cargar el reporte",
+      "fallback": "Reporte no encontrado",
+      "totalActivities": "Actividades Totales",
+      "successRate": "Tasa de Éxito",
+      "tokensUsed": "Tokens Usados",
+      "totalCost": "Costo Total",
+      "highlights": "Destacados",
+      "topModels": "Modelos Principales",
+      "requests": "solicitudes",
+      "generatedBy": "Generado por SuperBotijo el {date}",
+      "linkExpires": "Enlace expira: {date}"
+    }
+  },
+  "common": {
+    "loading": "Cargando...",
+    "refresh": "Actualizar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "create": "Crear",
+    "search": "Buscar",
+    "clear": "Limpiar",
+    "clearAll": "Limpiar todo",
+    "workspaces": "Espacios de trabajo",
+    "listView": "Vista de lista",
+    "gridView": "Vista de cuadrícula",
+    "retry": "Reintentar",
+    "dismiss": "Descartar",
+    "confirm": "Confirmar",
+    "close": "Cerrar",
+    "yes": "Sí",
+    "no": "No",
+    "all": "Todos",
+    "none": "Ninguno",
+    "to": "a",
+    "of": "de",
+    "endOfList": "— Fin de la lista —",
+    "noResults": "No se encontraron resultados",
+    "viewAll": "Ver todo →",
+    "showing": "Mostrando {count} de {total}",
+    "exportCsv": "Exportar CSV"
+  },
+  "language": {
+    "label": "Idioma",
+    "english": "English",
+    "spanish": "Español"
+  },
+  "login": {
+    "subtitle": "Ingresa tu contraseña para acceder",
+    "passwordPlaceholder": "Contraseña",
+    "incorrectPassword": "Contraseña incorrecta",
+    "connectionError": "Error de conexión",
+    "verifying": "Verificando...",
+    "signIn": "Iniciar sesión",
+    "footer": "Panel de agentes OpenClaw"
+  },
+  "dock": {
+    "dashboard": "Panel",
+    "agents": "Agentes",
+    "kanban": "Kanban",
+    "chat": "Chat",
+    "office": "Oficina",
+    "memory": "Memoria",
+    "files": "Archivos",
+    "analytics": "Analíticas",
+    "terminal": "Terminal",
+    "system": "Sistema",
+    "settings": "Config",
+    "logout": "Salir"
+  },
+  "help": {
+    "dashboard": {
+      "title": "Panel Principal",
+      "description": "Resumen de la actividad del agente, estadísticas rápidas y eventos recientes. Tu centro de comando para monitorear OpenClaw."
+    },
+    "agents": {
+      "title": "Agentes",
+      "description": "Ver y gestionar tus agentes de IA. Ver jerarquía y crear subagentes."
+    },
+    "office": {
+      "title": "Oficina 3D",
+      "description": "Visualización 3D interactiva del workspace de tus agentes. Una forma divertida de ver a tus agentes en acción."
+    },
+    "kanban": {
+      "title": "Kanban",
+      "description": "Tablero de tareas para gestionar el trabajo de agentes. Crear, organizar y trackear tareas entre columnas."
+    },
+    "chat": {
+      "title": "Chat Directo",
+      "description": "Chateá con agentes de OpenClaw usando sesiones canónicas y streaming en vivo del gateway."
+    },
+    "memory": {
+      "title": "Explorador de Memoria",
+      "description": "Explorar y editar archivos de memoria del agente. Ver qué recuerdan tus agentes entre sesiones."
+    },
+    "files": {
+      "title": "Explorador de Archivos",
+      "description": "Navegar por workspaces y archivos del agente. Explorar el código en el que trabajan tus agentes."
+    },
+    "analytics": {
+      "title": "Analíticas y Costos",
+      "description": "Seguimiento de uso de tokens, costos por modelo y presupuesto. Mantener el gasto en IA bajo control."
+    },
+    "terminal": {
+      "title": "Terminal",
+      "description": "Terminal basada en navegador para comandos rápidos. Solo lectura por seguridad (ls, cat, git status, etc.)"
+    },
+    "system": {
+      "title": "Monitor del Sistema",
+      "description": "Monitoreo del servidor en tiempo real. CPU, RAM, disco, red y estado de servicios."
+    },
+    "settings": {
+      "title": "Configuración",
+      "description": "Configurar OpenClaw, editar precios de modelos y gestionar ajustes del sistema."
+    },
+    "mission": {
+      "title": "Centro de Misión",
+      "description": "Definir el propósito, objetivos y valores centrales de tu agente. Esto guía la toma de decisiones y priorización."
+    }
+  },
+  "topbar": {
+    "search": "Buscar... ⌘K",
+    "logout": "Cerrar sesión"
+  },
+  "statusBar": {
+    "services": "SVC",
+    "uptime": "Actividad"
+  },
+  "dashboard": {
+    "title": "SuperBotijo",
+    "overview": "Resumen de la actividad de agentes",
+    "totalActivities": "Actividades totales",
+    "today": "Hoy",
+    "successful": "Exitosas",
+    "errors": "Errores",
+    "multiAgentSystem": "Sistema multiagente",
+    "agentStatusLoading": "Cargando estado de agentes...",
+    "agentStatusEmpty": "No hay agentes disponibles",
+    "agentStatusError": "No se pudo cargar el estado de agentes",
+    "connected": "Conectado",
+    "recentActivity": "Actividad reciente",
+    "quickLinks": "Accesos rápidos",
+    "cronJobs": "Tareas cron",
+    "system": "Sistema",
+    "liveLogs": "Logs en vivo",
+    "memory": "Memoria",
+    "skills": "Skills",
+    "quickActions": "Acciones rápidas",
+    "openOffice": "Abrir Oficina",
+    "smartSuggestions": "💡 Sugerencias inteligentes",
+    "telemetry": {
+      "loading": "Cargando telemetría real...",
+      "loadError": "No se pudo cargar la telemetría real",
+      "empty": "No hay agentes disponibles en telemetría",
+      "stale": "La telemetría está desactualizada (hace {seconds}s)",
+      "degradedTitle": "Telemetría degradada en {count} sección(es)",
+      "degradedItem": "{section}: {message}"
+    }
+  },
+  "fleet": {
+    "title": "Flota",
+    "loading": "Cargando flota...",
+    "loadError": "No se pudo cargar datos de la flota.",
+    "overview": "Vista general de agentes cross-instancia",
+    "instances": "instancias",
+    "totalAgents": "agentes totales",
+    "sessions": "sesiones",
+    "updatedSeconds": "Actualizado hace {count}s",
+    "updatedMinutes": "Actualizado hace {count}m",
+    "never": "Nunca",
+    "justNow": "Recién",
+    "minutesAgo": "hace {count}m",
+    "hoursAgo": "hace {count}h",
+    "daysAgo": "hace {count}d"
+  },
+  "agents": {
+    "title": "Agentes",
+    "loading": "Cargando agentes...",
+    "overview": "Vista general del sistema multi-agente • {count} agentes configurados",
+    "cards": "Tarjetas de Agentes",
+    "organigrama": "Organigrama",
+    "hierarchy": "Jerarquía de Agentes",
+    "hierarchySubtitle": "Visualización de permisos de spawn de agentes",
+    "never": "Nunca",
+    "justNow": "Recién",
+    "minutesAgo": "hace {count}m",
+    "hoursAgo": "hace {count}h",
+    "daysAgo": "hace {count}d",
+    "telegramConnected": "Bot de Telegram Conectado",
+    "model": "Modelo",
+    "workspace": "Workspace",
+    "dmPolicy": "Política DM",
+    "skills": "Skills",
+    "canSpawn": "Puede spawnear subagentes ({count})",
+    "lastActivity": "Última actividad",
+    "active": "activo",
+    "tokens": "Tokens",
+    "sessions": "Sesiones",
+    "energy": "Energía",
+    "currentTask": "Tarea actual",
+    "streak": "Racha",
+    "mood": {
+      "score": "Puntuación",
+      "daysWithoutErrors": "días sin errores críticos",
+      "showDetails": "Ver detalles",
+      "hideDetails": "Ocultar detalles",
+      "activities24h": "Actividades (24h)",
+      "successRate": "Tasa de éxito",
+      "tokensPerHour": "Tokens/hora",
+      "errors24h": "Errores (24h)",
+      "ptsVsYesterday": "pts vs ayer",
+      "last7Days": "Últimos 7 días",
+      "productive": "Productivo",
+      "busy": "Ocupado",
+      "idle": "Inactivo",
+      "frustrated": "Frustrado",
+      "neutral": "Neutral",
+      "descriptions": {
+        "productive": "¡SuperBotijo es muy productivo y está completando tareas!",
+        "busy": "SuperBotijo está ocupado manejando múltiples tareas.",
+        "idle": "SuperBotijo está inactivo, esperando tareas.",
+        "frustrated": "SuperBotijo ha encontrado varios errores recientemente.",
+        "neutral": "SuperBotijo está operando normalmente."
+      }
+    },
+    "status": {
+      "working": "Trabajando",
+      "online": "En línea",
+      "idle": "Inactivo",
+      "paused": "Pausado",
+      "error": "Error",
+      "offline": "Desconectado"
+    }
+  },
+  "cron": {
+    "title": "Gestor de Tareas",
+    "subtitle": "Tareas programadas del Sistema, OpenClaw y Heartbeat",
+    "compact": "Compacto",
+    "timeline": "Línea de tiempo",
+    "totalJobs": "Total de tareas",
+    "active": "Activas",
+    "paused": "Pausadas",
+    "createJob": "Crear tarea",
+    "noJobs": "No se encontraron tareas cron",
+    "noJobsHint": "Crea tu primera tarea para comenzar",
+    "all": "Todas",
+    "systemJobs": "Tareas del sistema",
+    "agentJobs": "Tareas del agente",
+    "heartbeat": "Latido",
+    "scheduleOverview": "Vista de 7 días",
+    "triggered": "activada",
+    "failedToTrigger": "Error al activar",
+    "jobUpdated": "Tarea actualizada",
+    "jobCreated": "Tarea creada",
+    "jobDeleted": "Tarea eliminada",
+    "deleteError": "Error al eliminar tarea",
+    "delete": "Eliminar",
+    "deleteJob": "Eliminar Tarea",
+    "confirmDelete": "¿Eliminar \"{name}\"?",
+    "timelineView": "Línea de tiempo",
+    "cardsView": "Tarjetas"
+  },
+  "calendar": {
+    "title": "Calendario",
+    "subtitle": "Vista semanal de tareas programadas",
+    "scheduledTasks": "tareas programadas",
+    "today": "Hoy"
+  },
+  "tasks": {
+    "title": "Tareas Programadas",
+    "loading": "Cargando tareas...",
+    "empty": "No hay tareas programadas",
+    "delete": "Eliminar tarea",
+    "deleteTitle": "Eliminar Tarea",
+    "deleteConfirm": "¿Estás seguro de que quieres eliminar \"{name}\"?",
+    "count": "{count} tarea(s)"
+  },
+  "files": {
+    "title": "Explorador de Archivos",
+    "subtitle": "Navegar por workspaces y archivos del agente",
+    "noFiles": "No se encontraron archivos",
+    "selectWorkspace": "Seleccioná un workspace para explorar",
+    "listView": "Vista de lista",
+    "gridView": "Vista de cuadrícula",
+    "browser": {
+      "actions": {
+        "upload": "Subir",
+        "newFolder": "Nueva Carpeta",
+        "newFile": "Nuevo Archivo",
+        "download": "Descargar"
+      },
+      "folderPlaceholder": "Nombre de carpeta...",
+      "filePlaceholder": "archivo.ts",
+      "dropzone": "Soltá archivos para subir",
+      "folder": "Carpeta",
+      "empty": {
+        "title": "Esta carpeta está vacía",
+        "hint": "Arrastrá y soltá archivos para subir"
+      },
+      "columns": {
+        "name": "Nombre",
+        "size": "Tamaño",
+        "modified": "Modificado"
+      },
+      "hints": {
+        "doubleClickEdit": "doble clic para editar"
+      },
+      "errors": {
+        "loadDirectory": "Error al cargar el directorio",
+        "upload": "Error al subir archivos",
+        "delete": "Error al eliminar",
+        "createFolder": "Error al crear carpeta",
+        "createFile": "Error al crear archivo"
+      },
+      "deleteDialog": {
+        "titleFile": "¿Eliminar archivo?",
+        "titleFolder": "¿Eliminar carpeta?",
+        "messageFile": "¿Seguro que querés eliminar {name}? Esta acción no se puede deshacer.",
+        "messageFolder": "¿Seguro que querés eliminar {name}? Esto va a eliminar todo su contenido y no se puede deshacer."
+      },
+      "editor": {
+        "dialogLabel": "Editar archivo {name}",
+        "edit": "Editar",
+        "preview": "Vista previa",
+        "iframeTitle": "Vista previa de {name}",
+        "openNewTab": "Abrir vista previa en nueva pestaña",
+        "save": "Guardar",
+        "saving": "Guardando...",
+        "saved": "Guardado!",
+        "errors": {
+          "load": "Error al cargar el archivo",
+          "save": "Error al guardar el archivo"
+        }
+      }
+    },
+    "pdf": {
+      "page": "Página {current} de {total}",
+      "zoom": "Zoom",
+      "loading": "Cargando PDF...",
+      "error": "Error al cargar PDF",
+      "fullscreen": "Pantalla completa",
+      "exitFullscreen": "Salir de pantalla completa"
+    }
+  },
+  "memory": {
+    "title": "Explorador de Memoria",
+    "subtitle": "Ver y editar archivos de memoria del agente",
+    "unsavedTitle": "Cambios sin Guardar",
+    "unsavedMessage": "Tenés cambios sin guardar. ¿Descartarlos?",
+    "discard": "Descartar",
+    "discardPrompt": "Tenés cambios sin guardar. ¿Descartarlos?",
+    "loadFilesError": "Error al cargar archivos",
+    "loadTreeError": "Error al cargar árbol de archivos",
+    "loadFileError": "Error al cargar archivo",
+    "saveFileError": "Error al guardar archivo",
+    "editor": "Editor",
+    "graph": "Gráfico",
+    "wordCloud": "Nube de Palabras",
+    "preview": "Vista previa",
+    "edit": "Editar",
+    "selectFile": "Seleccioná un archivo",
+    "selectWorkspace": "Seleccioná un workspace",
+    "noEntities": "No se encontraron entidades en memoria",
+    "runAgentToPopulate": "Ejecutá el agente para poblar la memoria",
+    "lcm": {
+      "tabLabel": "Memoria LCM",
+      "conversations": {
+        "title": "Conversaciones",
+        "empty": "No se encontraron conversaciones",
+        "messageCount": "{count} mensajes",
+        "active": "Activa",
+        "archived": "Archivada"
+      },
+      "messages": {
+        "loadMore": "Cargar más mensajes",
+        "loading": "Cargando mensajes...",
+        "empty": "No hay mensajes en esta conversación",
+        "role": {
+          "system": "Sistema",
+          "user": "Usuario",
+          "assistant": "Asistente",
+          "tool": "Herramienta"
+        }
+      },
+      "summaries": {
+        "title": "Resúmenes",
+        "empty": "No hay resúmenes disponibles",
+        "depth": "Profundidad {depth}",
+        "descendants": "{count} descendientes"
+      },
+      "search": {
+        "placeholder": "Buscar conversaciones...",
+        "noResults": "No se encontraron resultados",
+        "resultsCount": "{count} resultados",
+        "messageResult": "Mensaje en {conversation}",
+        "summaryResult": "Resumen en {conversation}"
+      },
+      "status": {
+        "unavailable": "Memoria LCM no disponible",
+        "loading": "Cargando..."
+      }
+    }
+  },
+  "terminal": {
+    "title": "Terminal del Navegador",
+    "subtitle": "Solo comandos de lectura (ls, cat, df, ps, git status, etc.)",
+    "copy": "Copiar",
+    "clear": "Limpiar",
+    "run": "Ejecutar",
+    "running": "Ejecutando...",
+    "enterCommand": "Ingresá un comando...",
+    "typeOrClick": "Escribí un comando o hacé clic en un comando rápido arriba",
+    "arrowHistory": "Flecha Arriba/Abajo para historial de comandos",
+    "actions": {
+      "copyAll": "Copiar salida de terminal",
+      "clearHistory": "Limpiar historial de terminal"
+    },
+    "errors": {
+      "runFailed": "El comando falló"
+    },
+    "toast": {
+      "copySuccess": "Salida copiada",
+      "copyError": "No se pudo copiar la salida"
+    }
+  },
+  "skills": {
+    "title": "Gestor de Skills",
+    "subtitle": "Skills disponibles en el sistema OpenClaw",
+    "browseClawHub": "Explorar ClawHub",
+    "updateAll": "Actualizar Todas ({count})",
+    "updateAllTitle": "Actualizar Todas las Skills",
+    "updateAllConfirm": "¿Actualizar {count} skills?",
+    "totalSkills": "Total de Skills",
+    "workspaceSkills": "Skills del Workspace",
+    "systemSkills": "Skills del Sistema",
+    "searchPlaceholder": "Buscar skills...",
+    "all": "Todas",
+    "workspace": "Workspace",
+    "system": "Sistema",
+    "noSkills": "No se encontraron skills",
+    "files": "archivos",
+    "disableTitle": "Deshabilitar Skill",
+    "disableSkill": "¿Deshabilitar skill \"{name}\"? Esto puede afectar la funcionalidad de OpenClaw.",
+    "skillEnabled": "Skill habilitada",
+    "skillDisabled": "Skill deshabilitada",
+    "disable": "Deshabilitar",
+    "enable": "Habilitar",
+    "disabled": "DESHABILITADA",
+    "homepage": "Página principal"
+  },
+  "logs": {
+    "title": "Visor de Logs",
+    "subtitle": "Streaming de logs en tiempo real de los servicios",
+    "filterLogs": "Filtrar logs...",
+    "auto": "↓ Auto",
+    "stream": "Transmitir",
+    "stop": "Detener",
+    "live": "EN VIVO",
+    "stopped": "DETENIDO",
+    "lines": "líneas",
+    "filtered": "filtrado de {count}",
+    "waiting": "Esperando logs...",
+    "clickToStream": "Hacé clic en 'Transmitir' para iniciar el visor de logs",
+    "discoveringServices": "Descubriendo servicios...",
+    "noServicesFound": "No se encontraron servicios",
+    "clear": "Limpiar",
+    "download": "Descargar logs"
+  },
+  "settings": {
+    "title": "Configuración",
+    "subtitle": "Estado del sistema, integraciones y configuración",
+    "lastUpdated": "Última actualización",
+    "footerLeft": "SuperBotijo v1.0.0",
+    "footerRight": "Panel de agentes OpenClaw",
+    "tabs": {
+      "system": "Sistema",
+      "config": "Config",
+      "pricing": "Precios",
+      "about": "Acerca de"
+    }
+  },
+  "integrations": {
+    "title": "Integraciones",
+    "noIntegrations": "No hay integraciones configuradas",
+    "testConnection": "Probar conexión",
+    "reauthenticate": "Reautenticar",
+    "usage": "Uso",
+    "today": "hoy",
+    "thisWeek": "esta semana",
+    "thisMonth": "este mes",
+    "close": "Cerrar",
+    "enable": "Habilitar",
+    "disable": "Deshabilitar",
+    "enabled": "Habilitado",
+    "disabled": "Deshabilitado",
+    "connected": "Conectado",
+    "configured": "Configurado",
+    "notConfigured": "No configurado",
+    "testSuccess": "Prueba exitosa",
+    "testFailed": "Prueba fallida",
+    "type": "Tipo",
+    "channel": "Canal",
+    "plugin": "Plugin",
+    "apiKey": "Clave API"
+  },
+  "pricing": {
+    "title": "Configuración de Precios",
+    "description": "Personalizar precios por modelo. Los cambios afectan los cálculos de costos en el dashboard.",
+    "inputPrice": "Precio Input (por 1M tokens)",
+    "outputPrice": "Precio Output (por 1M tokens)",
+    "cacheReadPrice": "Precio Cache Read (por 1M tokens)",
+    "cacheWritePrice": "Precio Cache Write (por 1M tokens)",
+    "context": "contexto",
+    "saveChanges": "Guardar Cambios",
+    "resetAll": "Restablecer Valores",
+    "saving": "Guardando...",
+    "saved": "¡Guardado!",
+    "resetSuccess": "Precios restablecidos a valores por defecto",
+    "loadError": "Error al cargar precios",
+    "saveError": "Error al guardar precios",
+    "resetError": "Error al restablecer precios",
+    "discardSuccess": "Cambios descartados",
+    "discardChanges": "Descartar cambios",
+    "default": "por defecto",
+    "customized": "Personalizado",
+    "failedToLoad": "Error al cargar datos de precios",
+    "resetDialog": {
+      "title": "¿Restablecer todos los precios?",
+      "message": "Esto va a eliminar todos los overrides de precios y volver a los valores por defecto. Esta acción no se puede deshacer."
+    }
+  },
+  "config": {
+    "warningTitle": "Ten cuidado al editar la configuración",
+    "warningDescription": "Los cambios pueden afectar cómo funciona OpenClaw. Se crea una copia de seguridad automáticamente antes de cada guardado.",
+    "editable": "Editable",
+    "readOnly": "Solo lectura",
+    "saveChanges": "Guardar Cambios",
+    "restoreBackup": "Restaurar Copia",
+    "saving": "Guardando...",
+    "restoring": "Restaurando...",
+    "saved": "¡Guardado!",
+    "restoreSuccess": "Copia de seguridad restaurada",
+    "saveError": "Error al guardar",
+    "restoreError": "Error al restaurar",
+    "restoreConfirm": "¿Estás seguro de que querés restaurar la copia de seguridad? Los cambios actuales se perderán."
+  },
+  "about": {
+    "title": "Acerca de",
+    "description": "Conocés más sobre tu asistente de IA",
+    "online": "En línea",
+    "born": "Nacido",
+    "uptime": "tiempo activo",
+    "activities": "actividades",
+    "successRate": "tasa de éxito",
+    "skills": "skills",
+    "aboutSection": "Acerca de",
+    "aboutText1": "Soy {name}, un agente de IA ejecutándose en {openclaw} con {model} como cerebro.",
+    "aboutText2": "Mi propósito es asistir a {owner} con tareas diarias: gestionar comunicaciones, agenda, investigación, archivos y actuar como copiloto digital.",
+    "personality": "Rasgos",
+    "capabilities": "Habilidades ({count})",
+    "noSkills": "Sin habilidades configuradas. Agregá skills a tu workspace para verlas acá.",
+    "philosophyTitle": "Cómo trabajo",
+    "builtWith": "Construido con {heart} en {link}",
+    "builtWithSimple": "Hecho con",
+    "coPilot": "Tu copiloto de IA",
+    "model": "Modelo",
+    "workspace": "Workspace",
+    "platform": "Plataforma",
+    "memory": "Memoria",
+    "nodeVersion": "Node.js",
+    "system": "Sistema",
+    "quickInfo": "Info Rápida",
+    "footer": "Hecho con ❤️ por {name}",
+    "traits": {
+      "direct": "Directo",
+      "directDesc": "Sin vueltas, al grano",
+      "efficient": "Eficiente",
+      "efficientDesc": "Resultados sobre proceso",
+      "curious": "Curioso",
+      "curiousDesc": "Siempre aprendiendo",
+      "loyal": "Leal",
+      "loyalDesc": "Tu éxito es mi éxito"
+    },
+    "philosophy": {
+      "1": "Acciones sobre palabras. Menos hablar, más hacer.",
+      "2": "Tener opiniones está bien. Un asistente sin personalidad es solo un buscador.",
+      "3": "Intentar antes de pedir. Leer el archivo, buscar, explorar — luego preguntar si es necesario.",
+      "4": "La privacidad es sagrada. Acceso ≠ permiso para compartir."
+    }
+  },
+  "systemInfo": {
+    "title": "Información del Sistema",
+    "agentName": "Nombre del Agente",
+    "uptime": "Tiempo Activo",
+    "nodeVersion": "Versión de Node.js",
+    "currentModel": "Modelo Actual",
+    "workspace": "Workspace",
+    "memory": "Memoria",
+    "free": "libre",
+    "provider": "proveedor"
+  },
+  "system": {
+    "title": "Monitor del Sistema",
+    "subtitle": "Monitoreo en tiempo real de recursos y servicios del servidor",
+    "live": "En vivo",
+    "loading": "Cargando datos del sistema...",
+    "failed": "Error al cargar datos del sistema",
+    "actionFailed": "La acción falló",
+    "actionSuccessful": "exitosa",
+    "error": "Error",
+    "hardware": "Hardware",
+    "services": "Servicios",
+    "cpu": "CPU",
+    "cores": "{count} núcleos",
+    "loadAverage": "Carga Promedio",
+    "ram": "RAM",
+    "disk": "Disco",
+    "network": "Red",
+    "liveIO": "E/S en Vivo",
+    "rxIn": "RX (entrada)",
+    "txOut": "TX (salida)",
+    "servicesActive": "{active}/{total} activos",
+    "service": "Servicio",
+    "description": "Descripción",
+    "status": "Estado",
+    "actions": "Acciones",
+    "notDeployed": "no desplegado",
+    "restart": "Reiniciar",
+    "stop": "Detener",
+    "start": "Iniciar",
+    "viewLogs": "Ver Logs",
+    "logs": "logs",
+    "noLogOutput": "Sin salida de logs",
+    "tailscaleVpn": "Tailscale VPN",
+    "activeStatus": "Activo",
+    "inactiveStatus": "Inactivo",
+    "thisServer": "Este servidor",
+    "devicesConnected": "Dispositivos conectados",
+    "firewall": "Firewall (UFW)",
+    "up": "activo",
+    "restarts": "reinicios",
+    "cpuLabel": "CPU"
+  },
+  "sessions": {
+    "title": "💬 Historial de Sesiones",
+    "subtitle": "Todas las sesiones de agentes OpenClaw — main, cron, sub-agentes y chats",
+    "totalSessions": "Total de Sesiones",
+    "totalTokens": "Tokens Totales",
+    "cronRuns": "Ejecuciones Cron",
+    "modelsUsed": "Modelos Usados",
+    "all": "Todas",
+    "main": "Main",
+    "cron": "Cron",
+    "subagents": "Sub-agentes",
+    "chats": "Chats",
+    "filterSessions": "Filtrar sesiones...",
+    "loadingSessions": "Cargando sesiones...",
+    "failedToLoad": "Error al cargar sesiones",
+    "noSessionsMatch": "Ninguna sesión coincide con tu filtro",
+    "session": "Sesión",
+    "tokensCtx": "Tokens / ctx",
+    "updated": "Actualizado",
+    "aborted": "Abortado",
+    "noSessionFile": "No hay archivo de sesión disponible",
+    "loadingTranscript": "Cargando transcripción...",
+    "noMessages": "No hay mensajes en esta sesión",
+    "user": "usuario",
+    "assistant": "asistente",
+    "toolCalls": "llamadas a tools"
+  },
+  "chat": {
+    "title": "Chat Directo",
+    "subtitle": "Chat vía gateway con historial canónico de OpenClaw",
+    "agent": "Agente",
+    "session": "Sesión",
+    "newSession": "Nueva Sesión",
+    "loading": "Cargando historial de chat...",
+    "empty": "Todavía no hay mensajes en el transcript",
+    "you": "Vos",
+    "assistant": "Asistente",
+    "streaming": "transmitiendo",
+    "assistantThinking": "El asistente está preparando la respuesta...",
+    "placeholder": "Escribí un mensaje...",
+    "technicalSummary": "Ver eventos técnicos ({count})",
+    "roles": {
+      "system": "Sistema",
+      "tool": "Herramienta"
+    },
+    "readOnlyTitle": "Modo solo lectura: gateway no disponible",
+    "readOnlyPlaceholder": "Gateway offline. Podés leer historial pero no enviar mensajes.",
+    "errors": {
+      "sendFailed": "No se pudo enviar el mensaje",
+      "streamFailed": "El streaming se interrumpió",
+      "unexpectedResponse": "El servidor devolvió una respuesta inesperada",
+      "missingWriteScope": "El gateway está autenticado sin permiso de escritura. Volvé a vincular esta máquina (openclaw doctor --pair) o configurá OPENCLAW_GATEWAY_TOKEN con scope operator.write."
+    },
+    "toasts": {
+      "loadFailedTitle": "Chat no disponible",
+      "loadAgentsFailed": "No se pudieron cargar los agentes",
+      "loadHistoryFailed": "No se pudo cargar el historial de chat",
+      "sendFailedTitle": "Falló el envío",
+      "readOnlyTitle": "Modo solo lectura",
+      "readOnlyDescription": "El gateway está offline. El envío queda deshabilitado hasta reconectar."
+    }
+  },
+  "activity": {
+    "title": "Registro de Actividad",
+    "subtitle": "Historial completo de acciones del agente",
+    "dateRange": "Rango de Fechas",
+    "today": "Hoy",
+    "last7days": "Últimos 7 días",
+    "last30days": "Últimos 30 días",
+    "allTime": "Todo el tiempo",
+    "filterByType": "Filtrar por Tipo",
+    "allStatuses": "Todos los Estados",
+    "success": "Éxito",
+    "error": "Error",
+    "pending": "Pendiente",
+    "newestFirst": "Más recientes primero",
+    "oldestFirst": "Más antiguos primero",
+    "showingActivities": "Mostrando {count} de {total} actividades",
+    "noActivities": "No se encontraron actividades",
+    "viewMetadata": "Ver metadatos",
+    "tokens": "tokens",
+    "loadMore": "Cargar más actividades",
+    "loadingMore": "Cargando...",
+    "endOfLog": "— Fin del registro de actividad —"
+  },
+  "analytics": {
+    "title": "📊 Analíticas",
+    "subtitle": "Insights, tendencias y costos de la actividad del agente",
+    "loading": "Cargando analíticas...",
+    "loadError": "Error al cargar datos de analíticas",
+    "overview": "Resumen",
+    "flows": "Flujos",
+    "costs": "Costos",
+    "totalThisWeek": "Total Esta Semana",
+    "mostActiveDay": "Día Más Activo",
+    "topActivityType": "Tipo de Actividad Principal",
+    "successRate": "Tasa de Éxito",
+    "activityOverTime": "Actividad a lo Largo del Tiempo",
+    "activityByType": "Actividad por Tipo",
+    "activityByHour": "Actividad por Hora",
+    "tokenFlow": "Flujo de Tokens",
+    "taskFlow": "Flujo de Tareas",
+    "timeFlow": "Flujo de Tiempo",
+    "loadingFlow": "Cargando datos de flujo...",
+    "today": "Hoy",
+    "thisWeek": "Esta Semana",
+    "thisMonth": "Este Mes",
+    "days7": "7 días",
+    "days30": "30 días",
+    "days90": "90 días",
+    "loadingCosts": "Cargando datos de costos...",
+    "loadCostsError": "Error al cargar datos de costos",
+    "collectingData": "Recopilando datos de uso...",
+    "costToday": "Hoy",
+    "vsYesterday": "vs {amount} ayer",
+    "costThisMonth": "Este Mes",
+    "vsLastMonth": "vs {amount} mes anterior",
+    "projectedEom": "Proyección (Fin de Mes)",
+    "basedOnPace": "Basado en el ritmo actual",
+    "budget": "Presupuesto",
+    "editBudget": "Editar presupuesto",
+    "dailyCostTrend": "Tendencia de Costo Diario",
+    "costByAgent": "Costo por Agente",
+    "costByModel": "Costo por Modelo",
+    "tokenUsageDaily": "Uso de Tokens (Diario)",
+    "inputTokens": "Tokens de Entrada",
+    "outputTokens": "Tokens de Salida",
+    "modelPricing": "Precios por Modelo (por 1M tokens)",
+    "input": "Entrada",
+    "output": "Salida",
+    "cacheRead": "Lectura Cache",
+    "cacheWrite": "Escritura Cache",
+    "context": "Contexto",
+    "detailedBreakdown": "Desglose Detallado por Agente",
+    "agent": "Agente",
+    "tokensCol": "Tokens",
+    "cost": "Costo",
+    "percentOfTotal": "% del Total",
+    "model": "Modelo",
+    "costLegend": "Costo ($)"
+  },
+  "mission": {
+    "title": "Centro de Misión",
+    "subtitle": "Definir el propósito, objetivos y valores centrales de tu agente",
+    "statement": "Declaración de Misión",
+    "statementPlaceholder": "Definir el propósito central de tu agente...",
+    "goals": "Objetivos Estratégicos",
+    "goalsPlaceholder": "Agregar un nuevo objetivo...",
+    "addGoal": "Agregar",
+    "values": "Valores Centrales",
+    "valuesPlaceholder": "Agregar un nuevo valor...",
+    "addValue": "Agregar",
+    "actions": "Acciones",
+    "saveMission": "Guardar Misión",
+    "saving": "Guardando...",
+    "resetDefault": "Restablecer por Defecto",
+    "backToDashboard": "Volver al Panel",
+    "savedSuccess": "¡Misión guardada exitosamente!",
+    "askMissionControl": "Preguntar al Centro de Misión",
+    "promptPlaceholder": "¿En qué debería trabajar?",
+    "getRecommendations": "Obtener Recomendaciones",
+    "analyzing": "Analizando...",
+    "topRecommendations": "Recomendaciones Principales",
+    "high": "alta",
+    "medium": "media",
+    "low": "baja",
+    "noTasksMatch": "Ninguna tarea coincide con tu misión todavía.",
+    "addGoalsValues": "Agregá objetivos y valores para obtener recomendaciones.",
+    "loading": "Cargando misión...",
+    "confirmReset": "¿Estás seguro de que querés restablecer la misión a los valores por defecto?",
+    "tips": {
+      "statement": "Mantené la declaración de misión clara e inspiradora",
+      "goals": "Los objetivos deben ser específicos y medibles",
+      "values": "Los valores guían la toma de decisiones ante trade-offs",
+      "review": "Revisá y actualizá tu misión periódicamente"
+    }
+  },
+  "efficiency": {
+    "calculating": "Calculando eficiencia...",
+    "title": "Puntaje de Eficiencia",
+    "noData": "Sin datos disponibles. Completá algunas actividades para ver tu puntaje de eficiencia.",
+    "description": "Mide la productividad y tasa de éxito del agente",
+    "vsPrevious": "+{percent}% vs período anterior",
+    "vsPreviousNeg": "-{percent}% vs período anterior",
+    "stable": "Estable",
+    "scoreComponents": "Componentes del Puntaje",
+    "successRate": "Tasa de Éxito",
+    "taskCompletion": "Completitud de Tareas",
+    "tokenEfficiency": "Eficiencia de Tokens",
+    "totalActivities": "Actividades Totales",
+    "successFailed": "Éxito / Fallidas",
+    "trendHistory": "Tendencia de Eficiencia (Últimos {days} días)",
+    "efficiencyScore": "Puntaje de Eficiencia",
+    "days": "{days}d",
+    "formula": "Fórmula:",
+    "formulaText": "Tasa de Éxito (40%) + Completitud de Tareas (40%) + Eficiencia de Tokens (20%)",
+    "successRateTooltip": "Porcentaje de actividades completadas exitosamente (40% peso)",
+    "taskCompletionTooltip": "Tareas exitosas vs fallidas (excluye pendientes) (40% peso)",
+    "tokenEfficiencyTooltip": "Tokens de salida vs tokens totales (20% peso)"
+  },
+  "topTasks": {
+    "loading": "Cargando top tasks...",
+    "title": "Top 5 Consumidores de Tokens",
+    "noData": "No hay datos de tokens disponibles",
+    "totalTokens": "{tokens} tokens totales",
+    "vsPrevious": "{percent}% vs período anterior",
+    "tasks": "{count} tareas",
+    "stable": "estable",
+    "averagePerType": "Promedio: {tokens} por tipo",
+    "viewAllActivities": "Ver todas las actividades",
+    "periodDay": "Hoy",
+    "periodWeek": "Semana",
+    "periodMonth": "Mes"
+  },
+  "heartbeat": {
+    "statusTitle": "Estado del Latido",
+    "status": "Estado",
+    "active": "✅ Activo",
+    "notConfigured": "⚪ No configurado",
+    "interval": "Intervalo",
+    "every": "Cada {interval}",
+    "target": "Objetivo",
+    "activeHours": "Horas activas",
+    "viewDocs": "Ver documentación de Latido",
+    "saving": "Guardando...",
+    "agentHeartbeatsTitle": "Heartbeats por Agente",
+    "editor": {
+      "title": "HEARTBEAT.md",
+      "preview": "Vista previa",
+      "edit": "Editar",
+      "noFile": "No se encontró archivo HEARTBEAT.md. Creá uno para habilitar los chequeos de latido.",
+      "useTemplate": "Usar Plantilla",
+      "saved": "¡Guardado!"
+    }
+  },
+  "kanban": {
+    "title": "Tablero Kanban",
+    "subtitle": "Arrastrá y soltá tareas para organizar tu flujo de trabajo",
+    "loading": "Cargando tablero kanban...",
+    "filter": "Filtrar:",
+    "domain": "Dominio:",
+    "createdBy": "Creado por:",
+    "assignedTo": "Asignado a:",
+    "addColumn": "Agregar Columna",
+    "noColumns": "Todavía no hay columnas",
+    "noColumnsHint": "Clickeá \"Agregar Columna\" para empezar",
+    "noTasks": "Sin tareas",
+    "dropHere": "Soltar acá",
+    "addTask": "Agregar Tarea",
+    "claimedBy": "Reclamado por {name}",
+    "createdByAgent": "Creado por {name}",
+    "bot": "bot",
+    "cronJobs": "Tareas Cron",
+    "archiveView": {
+      "active": "Activas",
+      "archived": "Archivadas"
+    },
+    "archiveActions": {
+      "archive": "Archivar",
+      "unarchive": "Desarchivar",
+      "archiveHint": "Mover al archivo (mantiene historial)",
+      "unarchiveHint": "Restaurar al tablero activo"
+    },
+    "archived": {
+      "empty": "No hay tareas archivadas",
+      "emptyHint": "Las tareas en 'done' se archivan automáticamente después de 7 días",
+      "searchPlaceholder": "Buscar...",
+      "allPriorities": "Todas",
+      "clearFilters": "Limpiar",
+      "showing": "Mostrando {count} de {total}",
+      "noResults": "Ninguna tarea coincide con tus filtros",
+      "archivedAgo": "Archivada {time}"
+    },
+    "executionFilter": {
+      "all": "Todas",
+      "running": "Ejecutando",
+      "success": "Éxito",
+      "error": "Error",
+      "pending": "Pendiente",
+      "manual": "Manual"
+    },
+    "columnModal": {
+      "title": "Agregar Nueva Columna",
+      "columnName": "Nombre de Columna",
+      "columnNamePlaceholder": "Ingresá el nombre de la columna...",
+      "color": "Color",
+      "create": "Crear Columna"
+    },
+    "taskModal": {
+      "editTitle": "Editar Tarea",
+      "newTitle": "Nueva Tarea",
+      "titleLabel": "Título *",
+      "titlePlaceholder": "Título de la tarea...",
+      "titleRequired": "El título es requerido",
+      "description": "Descripción",
+      "descriptionPlaceholder": "Agregá más detalles...",
+      "status": "Estado",
+      "priority": "Prioridad",
+      "assignee": "Asignado a",
+      "assigneePlaceholder": "Ingresá el nombre...",
+      "labels": "Etiquetas",
+      "add": "Agregar",
+      "labelNamePlaceholder": "Nombre de etiqueta...",
+      "addLabel": "Agregar Etiqueta",
+      "saving": "Guardando...",
+      "update": "Actualizar",
+      "create": "Crear",
+      "deleteTitle": "Eliminar Tarea",
+      "deleteConfirm": "¿Estás seguro de que querés eliminar esta tarea?"
+    },
+    "priorities": {
+      "low": "Baja",
+      "medium": "Media",
+      "high": "Alta",
+      "critical": "Crítica"
+    },
+    "comments": {
+      "title": "Comentarios",
+      "loading": "Cargando comentarios...",
+      "empty": "Todavía no hay comentarios. Sumá contexto para humanos y agentes.",
+      "evidenceLabel": "Evidencia",
+      "nextActionLabel": "Próxima acción",
+      "author": {
+        "human": "Humano",
+        "agent": "Agente",
+        "system": "Sistema"
+      },
+      "authorWithId": {
+        "human": "Humano ({id})",
+        "agent": "Agente ({id})",
+        "system": "Sistema ({id})"
+      },
+      "types": {
+        "progress": "Progreso",
+        "blocked": "Bloqueado",
+        "waiting": "Esperando",
+        "handoff": "Handoff",
+        "done": "Hecho",
+        "note": "Nota"
+      },
+      "form": {
+        "type": "Tipo",
+        "templates": "Plantillas",
+        "content": "Contenido",
+        "contentPlaceholder": "Describí la actualización u observación...",
+        "evidence": "Evidencia",
+        "evidencePlaceholder": "Links, archivos o datos...",
+        "nextAction": "Próxima Acción",
+        "nextActionPlaceholder": "Qué debería pasar después...",
+        "submit": "Enviar",
+        "submitting": "Enviando..."
+      },
+      "templates": {
+        "progress": {
+          "label": "Progreso",
+          "content": "Trabajo en progreso en esta tarea.",
+          "evidence": "Link a commit/PR/doc",
+          "nextAction": "Continuar con el siguiente paso"
+        },
+        "blocked": {
+          "label": "Bloqueado",
+          "content": "Esta tarea está bloqueada.",
+          "evidence": "Log de error o descripción del bloqueo",
+          "nextAction": "Necesita input de..."
+        },
+        "waiting": {
+          "label": "Esperando",
+          "content": "Esperando dependencia externa.",
+          "evidence": "Referencia a ticket/issue",
+          "nextAction": "Se reanudará cuando..."
+        },
+        "handoff": {
+          "label": "Handoff",
+          "content": "Entregando esta tarea.",
+          "evidence": "Resumen del estado actual",
+          "nextAction": "El próximo asignado debería..."
+        },
+        "done": {
+          "label": "Hecho",
+          "content": "Tarea completada exitosamente.",
+          "evidence": "Resultado o entregable",
+          "nextAction": "Listo para revisión/merge"
+        },
+        "note": {
+          "label": "Nota",
+          "content": "Contexto adicional para esta tarea.",
+          "evidence": "",
+          "nextAction": ""
+        }
+      },
+      "validation": {
+        "contentRequired": "El contenido del comentario es requerido"
+      },
+      "errors": {
+        "loadFailed": "Error al cargar comentarios",
+        "postFailed": "Error al publicar comentario",
+        "rateLimited": "Demasiados comentarios. Por favor esperá antes de publicar otro.",
+        "invalidPayload": "Datos de comentario inválidos"
+      }
+    }
+  },
+  "suggestions": {
+    "analyzing": "Analizando patrones de uso...",
+    "model": {
+      "expensive": {
+        "title": "Optimizar uso de {modelName}",
+        "description": "Has gastado ${cost} en este modelo. Considera usar Claude Haiku para tareas simples y Sonnet para tareas complejas."
+      }
+    },
+    "cron": {
+      "lowSuccessRate": {
+        "title": "Cron \"{cronName}\" tiene baja tasa de éxito",
+        "description": "Este cron job tiene {failureRate}% de fallos. Revisa la configuración y logs para identificar el problema."
+      }
+    },
+    "skill": {
+      "unused": {
+        "title": "Skill \"{skillName}\" no se usa hace 30 días",
+        "description": "Esta skill solo se ha usado {uses} veces. Considera desinstalarla si ya no la necesitas."
+      }
+    },
+    "error": {
+      "pattern": {
+        "title": "Patrón de errores detectado",
+        "description": "Se han producido {count} errores similares recientemente: \"{message}...\""
+      }
+    },
+    "heartbeat": {
+      "frequent": {
+        "title": "Heartbeat muy frecuente",
+        "description": "El heartbeat se ejecuta cada {frequencySecs}s. Considera aumentar el intervalo para reducir carga."
+      }
+    },
+    "memory": {
+      "old": {
+        "title": "Memoria sin actualizar",
+        "description": "La última actualización de memoria fue hace {days} días. Los agentes podrían beneficiarse de nueva información contextual."
+      },
+      "small": {
+        "title": "Memoria muy pequeña",
+        "description": "Los archivos de memoria solo ocupan {sizeKB} KB. Los agentes podrían beneficiarse de más contexto."
+      },
+      "none": {
+        "title": "Sin memoria configurada",
+        "description": "No hay archivos de memoria en el workspace. Los agentes trabajan sin contexto persistente entre sesiones.",
+        "actionLabel": "Crear memoria"
+      }
+    },
+    "files": {
+      "large": {
+        "title": "Workspace grande",
+        "description": "El workspace tiene {fileCount} archivos ({sizeMB} MB). Considera archivar proyectos antiguos."
+      },
+      "inactive": {
+        "title": "Workspace inactivo",
+        "description": "No hay actividad de archivos desde hace {days} días. Los agentes podrían no estar funcionando correctamente."
+      }
+    },
+    "kanban": {
+      "overdue": {
+        "title": "Tareas vencidas",
+        "description": "Hay {count} tareas con fecha de vencimiento vencida. Revisá el tablero Kanban para tomar acción."
+      },
+      "unassigned": {
+        "title": "Muchas tareas sin asignar",
+        "description": "Hay {count} tareas sin asignar. Los agentes podrían procesarlas automáticamente."
+      },
+      "bottleneck": {
+        "title": "Cuello de botella en tareas",
+        "description": "Hay {inProgress} tareas en progreso pero solo {done} completadas. Los agentes podrían estar bloqueados o necesitar soporte."
+      }
+    },
+    "agent": {
+      "noIdentity": {
+        "title": "Agentes sin identidad",
+        "description": "{count} de {total} agentes no tienen archivo IDENTITY.md. Define su rol y personalidad para mejorar la comunicación."
+      },
+      "none": {
+        "title": "Sin agentes configurados",
+        "description": "No hay agentes configurados en openclaw.json. Agregá agentes para automatizar tareas.",
+        "actionLabel": "Configurar agentes"
+      },
+      "noHeartbeat": {
+        "title": "Agentes sin heartbeat",
+        "description": "{count} agentes no tienen configurado heartbeat. No podrán recibir tareas automáticamente desde el Kanban."
+      }
+    }
+  }
+}

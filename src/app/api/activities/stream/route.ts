@@ -1,78 +1,121 @@
-/**
- * Real-time activity stream via SSE
- * GET /api/activities/stream
- * Sends new activities as they arrive (polling SQLite every 2 seconds)
- */
-import { NextRequest } from 'next/server';
-import { getActivities } from '@/lib/activities-db';
+import { getActivities, Activity } from "@/lib/activities-db";
 
-export async function GET(request: NextRequest) {
+export const dynamic = "force-dynamic";
+
+interface SSEMessage {
+  type: "connected" | "batch" | "new" | "ping";
+  activities?: Activity[];
+  activity?: Activity;
+}
+
+function encodeSSE(data: SSEMessage): string {
+  return `data: ${JSON.stringify(data)}\n\n`;
+}
+
+export async function GET(request: Request) {
   const encoder = new TextEncoder();
-  let lastId: string | null = null;
+  let lastCheck = Date.now();
   let closed = false;
 
   const stream = new ReadableStream({
     start(controller) {
-      const send = (data: unknown) => {
+      // Send initial connection message
+      controller.enqueue(encoder.encode(encodeSSE({ type: "connected" })));
+
+      // Send initial batch of recent activities
+      const recent = getActivities({ limit: 20, sort: "newest" });
+      if (recent.activities.length > 0) {
+        controller.enqueue(encoder.encode(encodeSSE({
+          type: "batch",
+          activities: recent.activities,
+        })));
+      }
+      lastCheck = Date.now();
+
+      // Polling interval for new activities
+      const interval = setInterval(() => {
+        if (closed) {
+          clearInterval(interval);
+          return;
+        }
+
         try {
-          controller.enqueue(encoder.encode(`data: ${JSON.stringify(data)}\n\n`));
-        } catch {}
-      };
+          // Check for activities newer than last check
+          const newActivities = getActivities({
+            limit: 10,
+            sort: "newest",
+            startDate: new Date(lastCheck).toISOString(),
+          });
 
-      // Send initial ping
-      send({ type: 'connected', ts: new Date().toISOString() });
-
-      const poll = async () => {
-        if (closed) return;
-
-        try {
-          const result = getActivities({ limit: 10, sort: 'newest' });
-          const activities = result.activities;
-
-          if (activities.length > 0) {
-            const newest = activities[0];
-
-            if (lastId === null) {
-              // First run: send a batch of recent activities
-              send({ type: 'batch', activities: activities.slice(0, 5) });
-              lastId = newest.id;
-            } else if (newest.id !== lastId) {
-              // New activities since last check
-              const newActivities = activities.filter((a) => {
-                // Send activities newer than lastId
-                const lastIdx = activities.findIndex((x) => x.id === lastId);
-                if (lastIdx === -1) return true;
-                return activities.indexOf(a) < lastIdx;
-              });
-
-              for (const activity of newActivities.reverse()) {
-                send({ type: 'new', activity });
+          if (newActivities.activities.length > 0) {
+            // Send each new activity
+            for (const activity of newActivities.activities) {
+              if (!closed) {
+                controller.enqueue(encoder.encode(encodeSSE({
+                  type: "new",
+                  activity,
+                })));
               }
-              lastId = newest.id;
             }
           }
-        } catch {}
 
-        if (!closed) {
-          setTimeout(poll, 2000);
+          lastCheck = Date.now();
+        } catch (error) {
+          console.error("[SSE] Error polling activities:", error);
         }
+      }, 2000); // Poll every 2 seconds
+
+      // Keepalive ping every 15 seconds
+      const keepalive = setInterval(() => {
+        if (closed) {
+          clearInterval(keepalive);
+          return;
+        }
+        try {
+          controller.enqueue(encoder.encode(encodeSSE({ type: "ping" })));
+        } catch {
+          closed = true;
+          clearInterval(keepalive);
+          clearInterval(interval);
+        }
+      }, 15000);
+
+      const maxDuration = setTimeout(() => {
+        closed = true;
+        clearInterval(interval);
+        clearInterval(keepalive);
+        try { controller.close(); } catch {}
+      }, 30 * 60 * 1000);
+
+      const cleanup = () => {
+        closed = true;
+        clearInterval(interval);
+        clearInterval(keepalive);
+        clearTimeout(maxDuration);
       };
 
-      poll();
-
-      request.signal?.addEventListener('abort', () => {
+      request.signal?.addEventListener("abort", () => {
         closed = true;
+        clearInterval(interval);
+        clearInterval(keepalive);
+        clearTimeout(maxDuration);
         try { controller.close(); } catch {}
       });
+
+      return cleanup;
+    },
+
+    cancel() {
+      closed = true;
     },
   });
 
   return new Response(stream, {
     headers: {
-      'Content-Type': 'text/event-stream',
-      'Cache-Control': 'no-cache',
-      'Connection': 'keep-alive',
-      'X-Accel-Buffering': 'no',
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache",
+      "Connection": "keep-alive",
+      "X-Accel-Buffering": "no", // Disable nginx buffering
     },
   });
 }

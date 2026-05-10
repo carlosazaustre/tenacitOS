@@ -1,11 +1,11 @@
-# Contributing to Mission Control
+# Contributing to SuperBotijo
 
-Thank you for your interest in contributing! 🦞
+Thank you for your interest in contributing! 🫙
 
 ## Getting Started
 
 1. Fork the repository
-2. Clone your fork: `git clone https://github.com/YOUR-USERNAME/mission-control.git`
+2. Clone your fork: `git clone https://github.com/YOUR-USERNAME/superbotijo.git`
 3. Create a branch: `git checkout -b feature/your-feature-name`
 4. Make your changes
 5. Test thoroughly
@@ -366,4 +366,4 @@ Check [ROADMAP.md](./ROADMAP.md) first - it might already be planned!
 
 ---
 
-Thank you for contributing! 🦞✨
+Thank you for contributing! 🫙✨

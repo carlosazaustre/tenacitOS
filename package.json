@@ -6,7 +6,8 @@
     "dev": "next dev -H 0.0.0.0",
     "build": "next build",
     "start": "next start -H 0.0.0.0",
-    "lint": "eslint"
+    "lint": "eslint",
+    "pm2:safe-status": "node scripts/pm2-safe-status.mjs"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
